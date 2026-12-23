@@ -1,4 +1,4 @@
-name: prchecks
+name: prchecks_frontend
 
 on:
   pull_request:
@@ -9,6 +9,9 @@ on:
 jobs:
   stylelint:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
 
     steps:
       - name: checkout
@@ -19,9 +22,6 @@ jobs:
         with:
           node-version: '20'
       
-      - name: move to folder
-        run: cd frontend
-
       - name: deps
         run: npm install
 
@@ -40,9 +40,6 @@ jobs:
         with:
           node-version: '20'
       
-      - name: move to folder
-        run: cd frontend
-
       - name: deps
         run: npm install
 
