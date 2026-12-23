@@ -22,5 +22,6 @@ Additional Notes
 
 - The CLAUDE.md file itself is a guide for Claude Code.
 - Do not apply any changes in code unless explicitly asked. Print your suggestions/corrections in the output terminal.
+- When executing code review, do not check lint and stylelint.
 - If you have any specific instructions or rules for development in this repository, they can be found in the .claude/rules/ directory.
 - If you have any skill instructions, they can be found in the .claude/skills/ directory.
