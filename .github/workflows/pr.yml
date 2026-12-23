@@ -18,6 +18,9 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '20'
+      
+      - name: move to folder
+        run: cd frontend
 
       - name: deps
         run: npm install
@@ -36,6 +39,9 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '20'
+      
+      - name: move to folder
+        run: cd frontend
 
       - name: deps
         run: npm install
