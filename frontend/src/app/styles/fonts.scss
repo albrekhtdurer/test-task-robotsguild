@@ -1,5 +1,5 @@
 @font-face {
-  font-weight: 200 700;
+  font-weight: 200 900;
   font-family: "GolosText";
   font-style: normal;
   font-display: swap;
@@ -7,6 +7,7 @@
 
   /* stylelint-disable-next-line at-rule-descriptor-value-no-unknown */
   src:
+  /* stylelint-disable-next-line at-rule-descriptor-value-no-unknown */
     url("../../assets/fonts/GolosText-VariableFont_wght.ttf") format("truetype")
       tech("variations"),
     url("../../assets/fonts/GolosText-VariableFont_wght.ttf")
