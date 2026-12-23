@@ -6,12 +6,13 @@ on:
       - "frontend/**"
     branches: [ main, dev ]
 
+defaults:
+  run:
+    working-directory: frontend
+
 jobs:
   stylelint:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
 
     steps:
       - name: checkout
