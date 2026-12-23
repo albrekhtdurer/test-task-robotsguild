@@ -1,0 +1,21 @@
+@import url("./app/styles/index.scss");
+
+body {
+  height: 100%;
+  margin: 0;
+  color: var(--text-color);
+  font-weight: var(--font-weight-main);
+  font-size: var(--font-size-main);
+  font-family: var(--font-main);
+  line-height: var(--line-height-main);
+  background-color: var(--background-color);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
