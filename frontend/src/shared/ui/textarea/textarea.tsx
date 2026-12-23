@@ -1,36 +1,57 @@
 import clsx from "clsx";
 import styles from "./textarea.module.scss";
+import { useId } from "react";
 
-interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   className?: string;
   classNameError?: string;
   hint?: string;
-  isError?: boolean;
+  error?: string;
   label?: string;
+  ref?: React.Ref<HTMLTextAreaElement>;
 }
 
 export function TextArea({
   className,
   classNameError,
   hint,
-  isError,
+  error,
   id,
   label,
+  ref,
   ...rest
 }: TextAreaProps) {
+  const generatedId = useId();
+  const textAreaId = id ?? generatedId;
+
+  const errorId = `${textAreaId}-error`;
+  const hintId = `${textAreaId}-hint`;
+
   return (
-    <div className={clsx(isError ? classNameError : "")}>
+    <div className={clsx(error ? classNameError : "")}>
       {label && (
-        <label className={styles.label} htmlFor={id}>
+        <label className={styles.label} htmlFor={textAreaId}>
           {label}
         </label>
       )}
       <textarea
+        ref={ref}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={clsx(error && errorId, hint && hintId) || undefined}
         className={clsx(styles.textarea, className || "")}
-        id={id}
+        id={textAreaId}
         {...rest}
       />
-      {hint && <p>{hint}</p>}
+      {hint && (
+        <p className={styles.hint} id={hintId}>
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p className={styles.error} id={errorId}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }
