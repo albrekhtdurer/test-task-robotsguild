@@ -1,7 +1,8 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import APIRouter, Depends
 from llm.get_client import get_openai_client
-import os
-from dotenv import load_dotenv
 from models.transcript import Transcript
 
 router = APIRouter(prefix="/summarizer")
@@ -25,4 +26,4 @@ async def extract_summarization(payload: Transcript,
             }
         ],
     )
-    return ({"data": reply.choices[0].message.content})
+    return {"data": reply.choices[0].message.content}

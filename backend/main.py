@@ -1,10 +1,10 @@
 import os
-from fastapi import FastAPI
 from contextlib import asynccontextmanager
-from openai import AsyncOpenAI
+
 from api.summarizer import router as summarizer_router
 from dotenv import load_dotenv
-
+from fastapi import FastAPI
+from openai import AsyncOpenAI
 
 load_dotenv()
 
@@ -18,10 +18,11 @@ async def lifespan(app: FastAPI):
     yield
     await app.state.openai_client.close()
 
+
 app = FastAPI(lifespan=lifespan)
 app.include_router(summarizer_router, prefix="/api/v1")
 
 
-@app.get('/')
+@app.get("/")
 async def read_root():
-    return {'Hello': 'Robotsguild'}
+    return {"Hello": "Robotsguild"}
