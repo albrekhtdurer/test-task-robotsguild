@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends
+
 from llm.get_client import get_openai_client
 from models.transcript import Transcript
 

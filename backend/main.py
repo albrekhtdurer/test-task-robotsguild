@@ -1,10 +1,11 @@
 import os
 from contextlib import asynccontextmanager
 
-from api.summarizer import router as summarizer_router
 from dotenv import load_dotenv
 from fastapi import FastAPI
+
 from openai import AsyncOpenAI
+from api.summarizer import router as summarizer_router
 
 load_dotenv()
 
