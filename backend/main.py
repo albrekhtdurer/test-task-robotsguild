@@ -3,9 +3,9 @@ from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from openai import AsyncOpenAI
 
 from api.summarizer import router as summarizer_router
-from openai import AsyncOpenAI
 
 load_dotenv()
 
