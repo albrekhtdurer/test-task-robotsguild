@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from config import LLMSettings
 from api.summarizer import router as summarizer_router
+from config import LLMSettings
 from llm.client import LLMClient
 
 
