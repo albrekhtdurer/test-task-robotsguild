@@ -8,7 +8,7 @@ cd frontend && npm run check
 
 Code Architecture and Structure
 
-The project is a monorepo, now containing only a frontend directory.
+The project is a monorepo, containing frontend and backend directories.
 
 The frontend codebase is organized into the following main directories:
 
@@ -17,6 +17,14 @@ The frontend codebase is organized into the following main directories:
 - public/: Static assets like images and favicons.
 
 The frontend codebase is following FSD architecture.
+
+The backend codebase is organized into the following main directories:
+
+- api: Contains the api routes for the application
+- llm/prompts: Contains the prompts for the LLM calling
+- llm: Contains classes and funcs to handle the LLM calls
+- models: contains data schemas
+- services: Contains pipelines used in the api routes
 
 Additional Notes
 
