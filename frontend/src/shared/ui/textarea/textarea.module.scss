@@ -1,3 +1,7 @@
+.container {
+  margin-bottom: 25px;
+}
+
 .textarea {
   box-sizing: border-box;
   width: 100%;
@@ -19,6 +23,7 @@
 .label {
   display: block;
   margin-bottom: 10px;
+  font-size: var(--font-size-h3);
 }
 
 .hint {

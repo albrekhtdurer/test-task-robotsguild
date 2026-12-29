@@ -28,7 +28,7 @@ export function TextArea({
   const hintId = `${textAreaId}-hint`;
 
   return (
-    <div className={clsx(error ? classNameError : "")}>
+    <div className={clsx(styles.container, error ? classNameError : "")}>
       {label && (
         <label className={styles.label} htmlFor={textAreaId}>
           {label}

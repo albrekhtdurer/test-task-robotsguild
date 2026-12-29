@@ -5,6 +5,7 @@ import styles from "./button.module.scss";
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "tertiary";
   size?: "sm" | "md" | "lg";
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -14,6 +15,7 @@ export function Button({
   disabled = false,
   type = "button",
   children,
+  className,
   ...rest
 }: ButtonProps) {
   return (
@@ -26,6 +28,7 @@ export function Button({
         styles[variant],
         styles[size],
         disabled ? styles.disabled : "",
+        className ?? "",
       )}
     >
       {children}
