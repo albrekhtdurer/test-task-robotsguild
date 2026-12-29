@@ -7,7 +7,9 @@ export function formatTasks(tasks: Task[]) {
       : task.assignee;
     const deadline = task.deadline ?? "";
     const toDo = task.task[0].toLowerCase() + task.task.slice(1);
-    const formattedTask = `${assignee} — ${toDo}.${deadline ? ` Дедлайн — ${deadline}.` : ""}`;
+    const formattedTask = assignee
+      ? `${assignee} — ${toDo}.${deadline ? ` Дедлайн — ${deadline}.` : ""}`
+      : `${toDo}.${deadline ? ` Дедлайн — ${deadline}.` : ""}`;
     res += formattedTask;
     if (index != tasks.length - 1) {
       res += "\n";

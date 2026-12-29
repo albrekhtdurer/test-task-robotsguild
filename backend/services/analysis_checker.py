@@ -43,10 +43,11 @@ class AnalysisChecker:
         filtered_tasks = []
         for t in grounded_tasks:
             if (
-                not (
+                t.assignee is not None and
+                (not (
                     self.is_assignee_in_participants(t.assignee, participants)
                     )
-                and "внешний" not in self.normalize(t.notes or "")
+                    and "внешний" not in self.normalize(t.notes or ""))
             ):
                 continue
             else:
