@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class TaskItem(BaseModel):
     task: str
-    assignee: str | list[str]
+    assignee: Optional[str | list[str]] = None
     deadline: Optional[str] = None
     notes: Optional[str] = None
     source_quote: str
