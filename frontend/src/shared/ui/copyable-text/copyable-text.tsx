@@ -7,9 +7,10 @@ import { useEffect, useState } from "react";
 export interface CopyableTextProps {
   text: string;
   className?: string;
+  label?: string;
 }
 
-export function CopyableText({ text, className }: CopyableTextProps) {
+export function CopyableText({ text, className, label }: CopyableTextProps) {
   const [, copy] = useClipboard({ read: false });
   const [copied, setCopied] = useState(false);
 
@@ -29,29 +30,32 @@ export function CopyableText({ text, className }: CopyableTextProps) {
   };
 
   return (
-    <p className={clsx(styles.text, className ?? "")}>
-      {text}
-      <button
-        className={styles.btn}
-        aria-label="Скопировать текст"
-        onClick={handleCopy}
-      >
-        <Copy
+    <article>
+      {label && <h2 className={styles.label}>{label}</h2>}
+      <p className={clsx(styles.text, className ?? "")}>
+        {text}
+        <button
+          className={styles.btn}
+          aria-label="Скопировать текст"
+          onClick={handleCopy}
+        >
+          <Copy
+            aria-hidden="true"
+            focusable="false"
+            height="24px"
+            width="24px"
+          ></Copy>
+        </button>
+        <span
           aria-hidden="true"
-          focusable="false"
-          height="24px"
-          width="24px"
-        ></Copy>
-      </button>
-      <span
-        aria-hidden="true"
-        className={clsx(styles.popover, copied && styles.visible)}
-      >
-        Текст скопирован!
-      </span>
-      <span role="status" aria-live="polite" className="visually-hidden">
-        {copied ? "Текст скопирован!" : ""}
-      </span>
-    </p>
+          className={clsx(styles.popover, copied && styles.visible)}
+        >
+          Текст скопирован!
+        </span>
+        <span role="status" aria-live="polite" className="visually-hidden">
+          {copied ? "Текст скопирован!" : ""}
+        </span>
+      </p>
+    </article>
   );
 }

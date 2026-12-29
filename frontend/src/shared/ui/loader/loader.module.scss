@@ -1,0 +1,14 @@
+.loader {
+  width: 110px;
+  border: 8px solid var(--muted-color);
+  border-right-color: var(--accent-color);
+  border-radius: 50%;
+  animation: l2 1s infinite linear;
+  aspect-ratio: 1;
+}
+
+@keyframes l2 {
+  to {
+    transform: rotate(1turn);
+  }
+}

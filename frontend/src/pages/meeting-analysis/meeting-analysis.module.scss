@@ -1,0 +1,46 @@
+.content {
+  width: 80%;
+}
+
+.form {
+  margin-bottom: 50px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.textarea {
+  min-height: 150px;
+  overflow-y: auto;
+}
+
+.btn {
+  margin: auto;
+  margin-bottom: 10px;
+}
+
+.loader {
+  margin: auto;
+}
+
+.title {
+  margin-bottom: 15px;
+  font-weight: var(--font-weight-h1);
+  font-size: var(--font-size-h1);
+  text-align: center;
+}
+
+.description {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.subtitle {
+  margin-bottom: 15px;
+  font-weight: var(--font-weight-h2);
+  font-size: var(--font-size-h2);
+  text-align: center;
+}

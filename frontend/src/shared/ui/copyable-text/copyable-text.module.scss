@@ -1,15 +1,20 @@
 .text {
   position: relative;
-  width: 100%;
   min-height: 100px;
   padding: 20px;
+  white-space: pre-wrap;
   border: 1px solid var(--muted-color);
   border-radius: var(--border-radius-main);
 }
 
+.label {
+  margin-bottom: 10px;
+  font-size: var(--font-size-h3);
+}
+
 .btn {
   position: absolute;
-  right: 5%;
+  right: 2%;
   bottom: 10px;
   color: var(--muted-color);
   background: transparent;

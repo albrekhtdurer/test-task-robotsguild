@@ -25,6 +25,10 @@
     font-size: var(--font-size-h2);
   }
 
+  &.secondary {
+    background-color: var(--muted-color);
+  }
+
   &:focus-visible {
     outline: 2px solid var(--text-color);
     outline-offset: 2px;
